@@ -1,0 +1,37 @@
+MERCADO LOCAL - VERSION DEMO (SIN INTERNET)
+===========================================
+
+COMO ABRIRLA
+------------
+1. Hace doble clic en el archivo:  ABRIR MERCADO LOCAL.html
+2. Se abre en el navegador (Chrome, Edge o Firefox). No necesita internet
+   ni instalar nada.
+
+LAS DOS PANTALLAS
+-----------------
+- VITRINA (clientes): es la que se abre primero.
+- PANEL DE GESTION (administrador): toca el iconito de engranaje que esta
+  abajo de todo en la vitrina, o abri directamente  app\admin.html
+  Usuario de la demo:
+      Correo:     demo@mercadolocal.com
+      Contrasena: demo1234
+
+DONDE SE GUARDAN LOS DATOS
+--------------------------
+Todo lo que cargues (negocios, productos, stock, lista de espera,
+WhatsApp) se guarda EN LA COMPUTADORA donde se usa, dentro del navegador.
+- Si abris el pendrive en otra computadora, alla empieza con los datos
+  de ejemplo.
+- Usa siempre el mismo navegador en la misma computadora para ver
+  tus datos.
+- Para pasar los datos a otra computadora: Panel > Configuracion >
+  "Descargar copia" y despues en la otra "Cargar copia".
+- Si borras el historial / datos de navegacion del navegador, se borran
+  tambien los datos de la demo.
+
+IMPORTANTE
+----------
+- No borres ni muevas la carpeta "app": ahi esta el programa.
+- Si en el pendrive no ves el archivo .html, puede que Windows oculte
+  las extensiones: busca el archivo con el icono del navegador que se
+  llama "ABRIR MERCADO LOCAL".

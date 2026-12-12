@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MercadoLocal — Vitrina Digital (Demo)</title>
+<link rel="manifest" href="manifest-vitrina.json">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MercadoLocal">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#2563EB;--brand-d:#1D4ED8;--brand-l:#EFF6FF;--ink:#0F172A;--ink-2:#334155;--ink-3:#64748B;--ink-4:#94A3B8;--border:#E2E8F0;--surface:#F8FAFC;--white:#FFFFFF;--green:#059669;--green-l:#ECFDF5;--red:#DC2626;--red-l:#FEF2F2;--amber:#D97706;--amber-l:#FFFBEB;--whatsapp:#25D366;--r:10px;--r-lg:16px;--sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);--sh-md:0 4px 12px rgba(0,0,0,.08);--sh-lg:0 12px 40px rgba(0,0,0,.14)}
+html[data-theme="dark"]{--brand-l:rgba(37,99,235,.18);--ink:#F1F5F9;--ink-2:#CBD5E1;--ink-3:#94A3B8;--ink-4:#64748B;--border:#283449;--surface:#0B1220;--white:#1A2436;--green-l:rgba(5,150,105,.18);--red-l:rgba(220,38,38,.18);--amber-l:rgba(217,119,6,.18);--sh:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);--sh-md:0 4px 12px rgba(0,0,0,.45);--sh-lg:0 12px 40px rgba(0,0,0,.55)}
+html{transition:background-color .2s}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--surface);color:var(--ink);min-height:100vh;font-size:14px;transition:background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:opacity .15s,transform .1s;white-space:nowrap}
+.btn:hover{opacity:.85}.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);color:#fff}.btn-brand-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}.btn-ghost{background:var(--border);color:var(--ink-2)}.btn-whatsapp{background:var(--whatsapp);color:#fff}.btn-sm{padding:5px 12px;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;background:var(--brand-l);color:var(--brand)}
+.empty-state{text-align:center;padding:56px 20px;color:var(--ink-3)}.empty-state .icon{font-size:44px;margin-bottom:12px}.empty-state h3{font-size:16px;font-weight:700;color:var(--ink-2);margin-bottom:6px}.empty-state p{font-size:13px;line-height:1.5}
+.theme-toggle{width:36px;height:36px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--border);background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:background .15s,transform .1s}
+.theme-toggle:hover{background:var(--surface)}
+.client-nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--sh)}
+.client-logo{display:flex;align-items:center;gap:10px}.cl-icon{width:36px;height:36px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}.cl-name{font-weight:800;font-size:16px}.cl-sub{font-size:11px;color:var(--ink-3)}
+.client-hero{background:linear-gradient(130deg,#0F172A,#1e3a8a);padding:36px 20px;text-align:center;color:#fff}
+.client-hero h1{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:8px}
+.client-hero p{font-size:14px;color:#93C5FD;max-width:420px;margin:0 auto 16px}
+.hero-search{max-width:440px;margin:0 auto;display:flex;background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero-search input{flex:1;padding:12px 16px;border:none;outline:none;font-family:inherit;font-size:14px;background:transparent;color:var(--ink)}
+.hero-search button{padding:12px 20px;background:var(--brand);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px}
+.hero-wa{margin-top:14px}
+.wa-hero-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--whatsapp);color:#fff;border-radius:40px;font-weight:700;font-size:14px;text-decoration:none}
+.client-content{max-width:1100px;margin:0 auto;padding:24px 20px}
+.stores-section{margin-bottom:28px}.stores-section h2{font-size:18px;font-weight:800;margin-bottom:14px}
+.store-cards-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.store-card-client{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;cursor:pointer;transition:all .15s;box-shadow:var(--sh)}
+.store-card-client:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--brand)}
+.store-card-client.selected{border-color:var(--brand);background:var(--brand-l)}
+.scc-icon{font-size:32px;margin-bottom:8px}.scc-name{font-size:14px;font-weight:800}.scc-cat{font-size:12px;color:var(--ink-3);margin-top:3px}.scc-count{font-size:12px;color:var(--brand);font-weight:700;margin-top:6px}
+.products-section h2{font-size:18px;font-weight:800;margin-bottom:4px}.section-sub{font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.cat-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cat-pill{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--ink-3);transition:all .12s}
+.cat-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.client-prods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cprod{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh);transition:box-shadow .15s}
+.cprod:hover{box-shadow:var(--sh-md)}
+.cprod-emoji{font-size:28px;margin-bottom:8px}.cprod-name{font-weight:700;font-size:14px}.cprod-store{font-size:11px;color:var(--ink-3);margin-top:2px}.cprod-price{font-size:18px;font-weight:800;color:var(--green);margin:6px 0 3px}.cprod-stock{font-size:12px;font-weight:600}.cprod-stock.ok{color:var(--green)}.cprod-stock.low{color:var(--amber)}.cprod-stock.out{color:var(--ink-4)}
+.wa-btn-inline{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;padding:7px 10px;border-radius:20px;background:var(--whatsapp);color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;width:52px;height:52px;background:var(--whatsapp);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:100;text-decoration:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#0F172A;color:#fff;padding:10px 22px;border-radius:40px;font-size:13px;font-weight:700;z-index:300;transition:transform .25s cubic-bezier(.175,.885,.32,1.275);white-space:nowrap;box-shadow:var(--sh-lg)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.loading-overlay{position:fixed;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;gap:12px}
+.loading-overlay .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideUp{from{transform:translateY(12px);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div style="font-size:14px;color:var(--ink-3);font-weight:600">Cargando vitrina...</div>
+</div>
+
+<nav class="client-nav">
+  <div class="client-logo">
+    <div class="cl-icon">🏪</div>
+    <div><div class="cl-name">MercadoLocal</div><div class="cl-sub">Vitrina digital · Demo</div></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="theme-toggle" id="theme-btn-client" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+  </div>
+</nav>
+
+<div class="client-hero">
+  <h1>Todo el barrio,<br>en un solo lugar</h1>
+  <p>Consultá stock y precios de todos los negocios locales al instante.</p>
+  <div class="hero-search">
+    <input type="text" placeholder="Buscar producto en todos los negocios..." id="hero-search" oninput="clientSearch()">
+    <button onclick="clientSearch()">Buscar</button>
+  </div>
+  <div class="hero-wa" id="hero-wa" style="display:none">
+    <a id="hero-wa-link" class="wa-hero-btn" href="#" target="_blank" rel="noopener">💬 Escribinos por WhatsApp</a>
+  </div>
+</div>
+
+<div class="client-content">
+  <div class="stores-section">
+    <h2>Negocios</h2>
+    <div class="store-cards-row" id="client-stores-row"></div>
+  </div>
+  <div class="products-section">
+    <h2 id="client-prod-title">Todo el catálogo</h2>
+    <p class="section-sub" id="client-prod-sub">Cargando productos...</p>
+    <div class="cat-pills" id="client-cat-pills"></div>
+    <div class="client-prods-grid" id="client-prods-grid"></div>
+  </div>
+</div>
+
+<!-- Footer discreto -->
+<footer style="text-align:center;padding:32px 20px 24px;margin-top:24px;border-top:1px solid var(--border)">
+  <p style="font-size:11px;color:var(--ink-4)">MercadoLocal © 2026 · Versión demo sin conexión</p>
+  <a href="admin.html" style="font-size:10px;color:var(--border);text-decoration:none;margin-top:8px;display:inline-block" title="⚙️">⚙️</a>
+</footer>
+
+<a id="wa-float" class="wa-float" href="#" target="_blank" rel="noopener" title="Escribinos por WhatsApp">💬</a>
+<div class="toast" id="toast"></div>
+
+<!-- MODAL: Avisame cuando haya stock -->
+<div id="modal-notify" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)">
+  <div style="background:var(--white);border-radius:20px;padding:24px;width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.2);animation:slideUp .2s ease">
+    <div style="font-size:18px;font-weight:800;margin-bottom:6px">🔔 Avisame cuando haya stock</div>
+    <div style="font-size:13px;color:var(--ink-3);margin-bottom:16px" id="notify-prod-name"></div>
+    <div style="margin-bottom:12px">
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em">Tu nombre</label>
+      <input type="text" id="notify-name" placeholder="Ej: Juan" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--white);outline:none">
+    </div>
+    <div style="margin-bottom:16px">
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em">WhatsApp (opcional)</label>
+      <input type="tel" id="notify-phone" placeholder="Ej: 1122334455" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--white);outline:none">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button onclick="closeNotifyModal()" style="flex:1;padding:10px;border-radius:10px;background:var(--border);color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:700;border:none;cursor:pointer">Cancelar</button>
+      <button onclick="saveNotify()" style="flex:1;padding:10px;border-radius:10px;background:var(--brand);color:#fff;font-family:inherit;font-size:13px;font-weight:700;border:none;cursor:pointer">🔔 Anotarme</button>
+    </div>
+  </div>
+</div>
+
+<script src="localdb.js"></script>
+<script>
+// ── ALMACENAMIENTO LOCAL (versión demo, sin Firebase ni internet) ──
+LocalDB.ensureSeed();
+
+// ── STATE ──
+let stores = [];
+let products = [];
+let WA_NUMBER = '';
+let clientStoreFilter = null;
+let clientCatFilter = 'all';
+let notifyProdId = null;
+const LOW_THR = 5;
+
+function fmtMoney(n){ return '$'+Number(n).toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:2}); }
+function toast(msg,ms=2400){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),ms); }
+
+// ── TEMA ──
+function applyTheme(){
+  const t=localStorage.getItem('ml_theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  const el=document.getElementById('theme-btn-client');
+  if(el) el.textContent=t==='dark'?'☀️':'🌙';
+}
+window.toggleTheme=function(){
+  const cur=document.documentElement.getAttribute('data-theme')||'light';
+  localStorage.setItem('ml_theme',cur==='dark'?'light':'dark');
+  applyTheme();
+};
+
+// ── WHATSAPP ──
+function applyWaUI(){
+  const floatBtn=document.getElementById('wa-float');
+  const heroWa=document.getElementById('hero-wa');
+  const heroLink=document.getElementById('hero-wa-link');
+  if(WA_NUMBER){
+    const msg=encodeURIComponent('Hola! 👋 Te escribo desde la vitrina, quería hacer una consulta.');
+    const url=`https://wa.me/${WA_NUMBER}?text=${msg}`;
+    floatBtn.href=url; floatBtn.style.display='flex';
+    heroLink.href=url; heroWa.style.display='block';
+  } else {
+    floatBtn.style.display='none';
+    heroWa.style.display='none';
+  }
+}
+
+// ── RENDER ──
+function renderClient(){
+  const row=document.getElementById('client-stores-row');
+  if(!stores.length){
+    row.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="icon">🏪</div><h3>Sin negocios todavía</h3><p>El administrador todavía no cargó negocios.</p></div>`;
+  } else {
+    row.innerHTML=stores.map(s=>{
+      const cnt=products.filter(p=>p.storeId===s.id&&p.stock>0).length;
+      const sel=clientStoreFilter===s.id;
+      return `<div class="store-card-client ${sel?'selected':''}" onclick="window.clientFilterStore('${s.id}')">
+        <div class="scc-icon" style="color:${s.color}">${s.emoji}</div>
+        <div class="scc-name">${s.name}</div>
+        <div class="scc-cat">${s.category}</div>
+        <div class="scc-count">${cnt} productos disponibles</div>
+      </div>`;
+    }).join('');
+  }
+  renderClientProducts();
+}
+
+function renderClientProducts(){
+  const q=document.getElementById('hero-search').value.toLowerCase();
+  const sf=clientStoreFilter;
+  const cf=clientCatFilter;
+  const store=sf?stores.find(x=>x.id===sf):null;
+  document.getElementById('client-prod-title').textContent=store?`${store.emoji} ${store.name}`:q?`Resultados para "${q}"`:'Todo el catálogo';
+  const avail=products.filter(p=>p.stock>0);
+  document.getElementById('client-prod-sub').textContent=`${avail.length} productos disponibles en total`;
+  let baseProd=products;
+  if(sf) baseProd=baseProd.filter(p=>p.storeId===sf);
+  const cats=['all',...new Set(baseProd.map(p=>p.category))];
+  document.getElementById('client-cat-pills').innerHTML=cats.map(c=>
+    `<div class="cat-pill ${cf===c?'active':''}" onclick="window.clientCat(this,'${c}')">${c==='all'?'Todos':c}</div>`
+  ).join('');
+  let prods=products.filter(p=>{
+    const matchQ=!q||p.name.toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q);
+    const matchS=!sf||p.storeId===sf;
+    const matchC=cf==='all'||p.category===cf;
+    return matchQ&&matchS&&matchC;
+  });
+  const grid=document.getElementById('client-prods-grid');
+  if(!prods.length){
+    const none=!baseProd.length&&!q;
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="icon">${none?'📦':'🔍'}</div><h3>${none?'Todavía no hay productos':'Sin resultados'}</h3>${none?'':'<p>Probá con otra búsqueda o categoría.</p>'}</div>`;
+    return;
+  }
+  grid.innerHTML=prods.map(p=>{
+    const s=stores.find(x=>x.id===p.storeId);
+    const stClass=p.stock===0?'out':p.stock<=LOW_THR?'low':'ok';
+    const stLabel=p.stock===0?'❌ Sin stock por ahora':p.stock<=LOW_THR?`⚠️ Últimas ${p.stock} ${p.unit}`:`✅ ${p.stock} ${p.unit} disponibles`;
+    let waBtn='';
+    if(p.stock===0&&WA_NUMBER){
+      const msg=encodeURIComponent(`Hola! 👋 Quería consultar por "${p.name}"${s?' de '+s.name:''}. Vi en la vitrina que no hay stock, ¿cuándo tendrían?`);
+      waBtn=`<a class="wa-btn-inline" href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`;
+    }
+    const notifyBtn=p.stock===0?`<button onclick="window.openNotifyModal('${p.id}','${p.name.replace(/'/g,"\\'")}','${s?s.name.replace(/'/g,"\\'"):''}')" style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:6px;padding:7px 10px;border-radius:20px;background:var(--amber-l);color:var(--amber);font-size:12px;font-weight:700;border:none;cursor:pointer;width:100%">🔔 Avisame cuando haya stock</button>`:'';
+    return `<div class="cprod">
+      <div class="cprod-emoji">${p.emoji}</div>
+      <div class="cprod-name">${p.name}</div>
+      <div class="cprod-store" style="color:${s?s.color:'inherit'}">${s?s.emoji+' '+s.name:''}</div>
+      <div class="cprod-price">${fmtMoney(p.price)}<span style="font-size:12px;font-weight:500;color:var(--ink-3)"> /${p.unit}</span></div>
+      <div class="cprod-stock ${stClass}">${stLabel}</div>
+      ${waBtn}${notifyBtn}
+      ${p.category?`<div style="margin-top:8px"><span class="tag">${p.category}</span></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ── FUNCIONES GLOBALES ──
+window.clientFilterStore=function(id){ clientStoreFilter=clientStoreFilter===id?null:id; clientCatFilter='all'; document.getElementById('hero-search').value=''; renderClient(); };
+window.clientSearch=function(){ clientStoreFilter=null; clientCatFilter='all'; renderClientProducts(); };
+window.clientCat=function(el,c){ clientCatFilter=c; renderClientProducts(); };
+window.openNotifyModal=function(prodId,prodName,storeName){
+  notifyProdId=prodId;
+  document.getElementById('notify-prod-name').textContent=`${prodName}${storeName?' — '+storeName:''}`;
+  document.getElementById('notify-name').value='';
+  document.getElementById('notify-phone').value='';
+  document.getElementById('modal-notify').style.display='flex';
+};
+window.closeNotifyModal=function(){ document.getElementById('modal-notify').style.display='none'; notifyProdId=null; };
+window.saveNotify=async function(){
+  const name=document.getElementById('notify-name').value.trim();
+  if(!name){ document.getElementById('notify-name').focus(); return; }
+  const phone=document.getElementById('notify-phone').value.trim();
+  try {
+    await LocalDB.set('waitlist',`${notifyProdId}_${Date.now()}`,{prodId:notifyProdId,name,phone,ts:Date.now()});
+    window.closeNotifyModal();
+    toast('✅ ¡Listo! Te avisamos cuando haya stock.');
+  } catch(e){ toast('⚠️ Error al guardar. Intentá de nuevo.'); }
+};
+
+// ── ESCUCHA DE DATOS LOCALES (se actualiza sola si cambian en otra pestaña) ──
+let storesLoaded=false, productsLoaded=false, settingsLoaded=false;
+function checkReady(){ if(storesLoaded&&productsLoaded&&settingsLoaded){ document.getElementById('loading').style.display='none'; renderClient(); applyWaUI(); } }
+
+if(!LocalDB.available()){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('client-prod-sub').textContent='No se pudieron cargar los datos';
+  toast('⚠️ Este navegador no permite guardar datos locales.',5000);
+}
+
+LocalDB.subscribe('stores',list=>{
+  stores=list;
+  storesLoaded=true; checkReady();
+});
+LocalDB.subscribe('products',list=>{
+  products=list.map(x=>({...x,stock:Number(x.stock)||0,price:Number(x.price)||0}));
+  productsLoaded=true; checkReady();
+});
+LocalDB.subscribe('settings',()=>{
+  const d=LocalDB.get('settings','config');
+  WA_NUMBER=d&&d.whatsapp||'';
+  settingsLoaded=true; checkReady(); applyWaUI();
+});
+
+// ── INIT ──
+applyTheme();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>
