@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 OUT=dist/MercadoLocal-Demo
 rm -rf dist && mkdir -p "$OUT/app"
 cp pendrive/* "$OUT/"
+cp launcher/MercadoLocal.exe "$OUT/"
 cp index.html admin.html localdb.js sw.js manifest-vitrina.json manifest-admin.json ./*.png "$OUT/app/"
 # Saltos de linea de Windows para que el LEEME se vea bien en el Bloc de notas
 sed -i 's/$/\r/' "$OUT/LEEME.txt"

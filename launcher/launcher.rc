@@ -1,0 +1,26 @@
+#include <winver.h>
+1 ICON "icon.ico"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "0c0a04b0"
+    BEGIN
+      VALUE "CompanyName", "MercadoLocal"
+      VALUE "FileDescription", "MercadoLocal Demo"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "InternalName", "MercadoLocal"
+      VALUE "OriginalFilename", "MercadoLocal.exe"
+      VALUE "ProductName", "MercadoLocal Demo"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0c0a, 1200
+  END
+END

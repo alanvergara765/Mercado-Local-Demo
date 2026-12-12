@@ -4,7 +4,7 @@ Copia de [MercadoLocal](https://github.com/lautaroluna303-star/Mercado-local-) q
 Todo (negocios, productos, stock, lista de espera, WhatsApp) se guarda en el navegador del dispositivo donde se usa.
 
 - **Celular:** https://alanvergara765.github.io/Mercado-Local-Demo/ → menú del navegador → "Agregar a pantalla de inicio".
-- **Pendrive / Windows:** descargar [MercadoLocal-Demo-pendrive.zip](https://github.com/alanvergara765/Mercado-Local-Demo/raw/main/MercadoLocal-Demo-pendrive.zip), extraerlo y copiar la carpeta al pendrive. Se abre con doble clic en `ABRIR MERCADO LOCAL.html`.
+- **Pendrive / Windows:** descargar [MercadoLocal-Demo-pendrive.zip](https://github.com/alanvergara765/Mercado-Local-Demo/raw/main/MercadoLocal-Demo-pendrive.zip), extraerlo y copiar la carpeta al pendrive. Se abre con doble clic en `MercadoLocal.exe`, que la muestra en una ventana propia como un programa (Edge en modo aplicación; código en `launcher/`).
 - **Usuario del panel:** demo@mercadolocal.com / demo1234
 
 ## Qué cambió respecto de la original
