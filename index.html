@@ -57,6 +57,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .loading-overlay{position:fixed;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;gap:12px}
 .loading-overlay .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* ── Ventana flotante de catálogo por negocio ── */
+.store-win{position:fixed;z-index:150;width:440px;max-width:calc(100vw - 16px);max-height:min(72vh,640px);display:none;flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;animation:popIn .18s ease}
+.store-win.open{display:flex}
+.store-win.dragging{box-shadow:0 24px 60px rgba(0,0,0,.38);opacity:.97}
+.sw-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex-shrink:0}
+.store-win.dragging .sw-head{cursor:grabbing}
+.sw-grip{font-size:14px;opacity:.75;letter-spacing:-2px}
+.sw-emoji{font-size:24px;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sw-titles{flex:1;min-width:0}
+.sw-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-cat{font-size:12px;opacity:.85}
+.sw-close{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.2);color:#fff;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0}
+.sw-close:hover{background:rgba(255,255,255,.32)}
+.sw-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sw-desc{font-size:13px;color:var(--ink-2);margin-bottom:4px}
+.sw-count{font-size:12px;color:var(--ink-3);margin-bottom:10px}
+.sw-body .client-prods-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw-body .cprod-store{display:none}
+.sw-hint{font-size:11px;color:var(--ink-4);text-align:center;padding:6px 0 0}
+@keyframes popIn{from{transform:scale(.96);opacity:0}}
 @keyframes slideUp{from{transform:translateY(12px);opacity:0}}
 </style>
 </head>
@@ -111,6 +131,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 
 <a id="wa-float" class="wa-float" href="#" target="_blank" rel="noopener" title="Escribinos por WhatsApp">💬</a>
 <div class="toast" id="toast"></div>
+
+<!-- VENTANA FLOTANTE: catálogo de un negocio (se arrastra desde la barra de arriba) -->
+<div class="store-win" id="store-win" role="dialog" aria-labelledby="sw-name">
+  <div class="sw-head" id="sw-head" title="Arrastrá desde acá para mover la ventana">
+    <span class="sw-grip">⋮⋮</span>
+    <div class="sw-emoji" id="sw-emoji"></div>
+    <div class="sw-titles"><div class="sw-name" id="sw-name"></div><div class="sw-cat" id="sw-cat"></div></div>
+    <button class="sw-close" onclick="closeStoreWin()" title="Cerrar" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="sw-body">
+    <div class="sw-desc" id="sw-desc"></div>
+    <div class="sw-count" id="sw-count"></div>
+    <div class="cat-pills" id="sw-pills"></div>
+    <div class="client-prods-grid" id="sw-grid"></div>
+    <div class="sw-hint">Mantené apretada la barra de color para mover la ventana</div>
+  </div>
+</div>
 
 <!-- MODAL: Avisame cuando haya stock -->
 <div id="modal-notify" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)">
@@ -187,7 +224,7 @@ function renderClient(){
     row.innerHTML=stores.map(s=>{
       const cnt=products.filter(p=>p.storeId===s.id&&p.stock>0).length;
       const sel=clientStoreFilter===s.id;
-      return `<div class="store-card-client ${sel?'selected':''}" onclick="window.clientFilterStore('${s.id}')">
+      return `<div class="store-card-client ${sel?'selected':''}" onclick="window.openStoreWin('${s.id}')">
         <div class="scc-icon" style="color:${s.color}">${s.emoji}</div>
         <div class="scc-name">${s.name}</div>
         <div class="scc-cat">${s.category}</div>
@@ -196,6 +233,7 @@ function renderClient(){
     }).join('');
   }
   renderClientProducts();
+  renderStoreWin();
 }
 
 function renderClientProducts(){
@@ -224,7 +262,11 @@ function renderClientProducts(){
     grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="icon">${none?'📦':'🔍'}</div><h3>${none?'Todavía no hay productos':'Sin resultados'}</h3>${none?'':'<p>Probá con otra búsqueda o categoría.</p>'}</div>`;
     return;
   }
-  grid.innerHTML=prods.map(p=>{
+  grid.innerHTML=prods.map(prodCardHTML).join('');
+}
+
+// Tarjeta de producto (se usa en el catálogo y en la ventana flotante)
+function prodCardHTML(p){
     const s=stores.find(x=>x.id===p.storeId);
     const stClass=p.stock===0?'out':p.stock<=LOW_THR?'low':'ok';
     const stLabel=p.stock===0?'❌ Sin stock por ahora':p.stock<=LOW_THR?`⚠️ Últimas ${p.stock} ${p.unit}`:`✅ ${p.stock} ${p.unit} disponibles`;
@@ -243,8 +285,86 @@ function renderClientProducts(){
       ${waBtn}${notifyBtn}
       ${p.category?`<div style="margin-top:8px"><span class="tag">${p.category}</span></div>`:''}
     </div>`;
-  }).join('');
 }
+
+// ── VENTANA FLOTANTE DEL NEGOCIO ──
+let winStoreId=null, winCat='all', winPlaced=false;
+const swEl=()=>document.getElementById('store-win');
+
+function renderStoreWin(){
+  if(!winStoreId) return;
+  const s=stores.find(x=>x.id===winStoreId);
+  if(!s){ window.closeStoreWin(); return; }
+  document.getElementById('sw-head').style.background=s.color||'var(--brand)';
+  document.getElementById('sw-emoji').textContent=s.emoji||'🏪';
+  document.getElementById('sw-name').textContent=s.name;
+  document.getElementById('sw-cat').textContent=s.category||'';
+  const desc=document.getElementById('sw-desc');
+  desc.textContent=s.desc||''; desc.style.display=s.desc?'block':'none';
+  const prods=products.filter(p=>p.storeId===s.id);
+  const avail=prods.filter(p=>p.stock>0).length;
+  document.getElementById('sw-count').textContent=`${prods.length} productos · ${avail} con stock`;
+  const cats=['all',...new Set(prods.map(p=>p.category))];
+  if(!cats.includes(winCat)) winCat='all';
+  document.getElementById('sw-pills').innerHTML=cats.length>2?cats.map(c=>
+    `<div class="cat-pill ${winCat===c?'active':''}" onclick="window.storeWinCat('${c}')">${c==='all'?'Todos':c}</div>`).join(''):'';
+  const list=prods.filter(p=>winCat==='all'||p.category===winCat);
+  document.getElementById('sw-grid').innerHTML=list.length?list.map(prodCardHTML).join(''):
+    `<div class="empty-state" style="grid-column:1/-1;padding:32px 10px"><div class="icon">📦</div><h3>Todavía no hay productos</h3><p>Este negocio aún no cargó su catálogo.</p></div>`;
+}
+
+function clampWin(){
+  const w=swEl(); if(!w.classList.contains('open')) return;
+  // offsetWidth/offsetLeft no se ven afectados por la animación de apertura
+  const maxL=Math.max(8,window.innerWidth-w.offsetWidth-8);
+  const maxT=Math.max(8,window.innerHeight-56);
+  w.style.left=Math.min(Math.max(8,w.offsetLeft),maxL)+'px';
+  w.style.top=Math.min(Math.max(8,w.offsetTop),maxT)+'px';
+}
+
+window.openStoreWin=function(id){
+  winStoreId=id; winCat='all';
+  const w=swEl();
+  w.classList.add('open');
+  renderStoreWin();
+  document.getElementById('store-win').querySelector('.sw-body').scrollTop=0;
+  if(!winPlaced){
+    // Primera vez: centrada en pantalla
+    w.style.left=Math.max(8,(window.innerWidth-w.offsetWidth)/2)+'px';
+    w.style.top=Math.max(8,Math.min(90,(window.innerHeight-w.offsetHeight)/2))+'px';
+    winPlaced=true;
+  }
+  clampWin();
+};
+window.closeStoreWin=function(){ winStoreId=null; swEl().classList.remove('open'); };
+window.storeWinCat=function(c){ winCat=c; renderStoreWin(); };
+
+// Arrastrar desde la barra de arriba (mouse y dedo)
+(function(){
+  const head=document.getElementById('sw-head');
+  let drag=null;
+  head.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.sw-close')) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    const w=swEl();
+    drag={id:e.pointerId,dx:e.clientX-w.offsetLeft,dy:e.clientY-w.offsetTop};
+    head.setPointerCapture(e.pointerId);
+    swEl().classList.add('dragging');
+    e.preventDefault();
+  });
+  head.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const w=swEl();
+    const x=Math.min(Math.max(8,e.clientX-drag.dx),Math.max(8,window.innerWidth-w.offsetWidth-8));
+    const y=Math.min(Math.max(8,e.clientY-drag.dy),Math.max(8,window.innerHeight-56));
+    w.style.left=x+'px'; w.style.top=y+'px';
+  });
+  const end=e=>{ if(!drag||e.pointerId!==drag.id) return; drag=null; swEl().classList.remove('dragging'); };
+  head.addEventListener('pointerup',end);
+  head.addEventListener('pointercancel',end);
+  window.addEventListener('resize',clampWin);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&winStoreId&&document.getElementById('modal-notify').style.display!=='flex') window.closeStoreWin(); });
+})();
 
 // ── FUNCIONES GLOBALES ──
 window.clientFilterStore=function(id){ clientStoreFilter=clientStoreFilter===id?null:id; clientCatFilter='all'; document.getElementById('hero-search').value=''; renderClient(); };

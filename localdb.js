@@ -138,7 +138,8 @@
       var stores = {
         s_carne: { name: 'Carnicería Don Juan', category: '🥩 Carnicería', desc: 'La mejor carne del barrio', emoji: '🥩', color: '#DC2626' },
         s_verdu: { name: 'Verdulería La Huerta', category: '🥬 Verdulería', desc: 'Frutas y verduras frescas todos los días', emoji: '🥬', color: '#059669' },
-        s_pan:   { name: 'Panadería El Trigal', category: '🍞 Panadería', desc: 'Pan casero recién horneado', emoji: '🍞', color: '#D97706' }
+        s_pan:   { name: 'Panadería El Trigal', category: '🍞 Panadería', desc: 'Pan casero recién horneado', emoji: '🍞', color: '#D97706' },
+        s_sanlucas: { name: 'Pollería San Lucas', category: '🐔 Pollería', desc: 'Pollo fresco y elaborados caseros', emoji: '🐔', color: '#EA580C' }
       };
       var products = {
         p_asado:  { name: 'Asado de tira', storeId: 's_carne', price: 8500, stock: 24, category: 'Vacuno', unit: 'kg', emoji: '🥩' },
@@ -150,7 +151,14 @@
         p_choclo: { name: 'Choclo', storeId: 's_verdu', price: 600, stock: 0, category: 'Verduras', unit: 'unid.', emoji: '🌽' },
         p_pan:    { name: 'Pan francés', storeId: 's_pan', price: 2200, stock: 30, category: 'Panificados', unit: 'kg', emoji: '🍞' },
         p_facturas:{ name: 'Facturas surtidas', storeId: 's_pan', price: 4800, stock: 6, category: 'Dulces', unit: 'docena', emoji: '🍬' },
-        p_leche:  { name: 'Leche entera', storeId: 's_pan', price: 1300, stock: 2, category: 'Lácteos', unit: 'L', emoji: '🥛' }
+        p_leche:  { name: 'Leche entera', storeId: 's_pan', price: 1300, stock: 2, category: 'Lácteos', unit: 'L', emoji: '🥛' },
+        p_sl_entero:  { name: 'Pollo entero', storeId: 's_sanlucas', price: 4100, stock: 18, category: 'Pollo fresco', unit: 'unid.', emoji: '🍗' },
+        p_sl_pechuga: { name: 'Pechuga', storeId: 's_sanlucas', price: 6200, stock: 9, category: 'Pollo fresco', unit: 'kg', emoji: '🍗' },
+        p_sl_muslo:   { name: 'Pata muslo', storeId: 's_sanlucas', price: 3900, stock: 14, category: 'Pollo fresco', unit: 'kg', emoji: '🍗' },
+        p_sl_alitas:  { name: 'Alitas', storeId: 's_sanlucas', price: 2800, stock: 4, category: 'Pollo fresco', unit: 'kg', emoji: '🍗' },
+        p_sl_milas:   { name: 'Milanesas de pollo', storeId: 's_sanlucas', price: 7500, stock: 0, category: 'Elaborados', unit: 'kg', emoji: '🍗' },
+        p_sl_hambur:  { name: 'Hamburguesas de pollo', storeId: 's_sanlucas', price: 5200, stock: 7, category: 'Elaborados', unit: 'caja', emoji: '🍗' },
+        p_sl_huevos:  { name: 'Huevos', storeId: 's_sanlucas', price: 6900, stock: 11, category: 'Huevos', unit: 'docena', emoji: '🥚' }
       };
       writeCol('stores', stores);
       writeCol('products', products);

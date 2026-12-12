@@ -3,7 +3,7 @@
 // para poder instalarla en el celular y usarla sin conexión.
 // Al abrirla con doble clic desde el pendrive (file://) no se usa.
 
-const CACHE_NAME = 'mercadolocal-demo-v1';
+const CACHE_NAME = 'mercadolocal-demo-v2';
 
 const PRECACHE_URLS = [
   './',
